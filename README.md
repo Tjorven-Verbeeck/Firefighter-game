@@ -1,11 +1,13 @@
 # 3DGP-Workplace-game
 
+DONE:
 1. wasd movement zonder jump
 2. smokescreen (limited visibility)
 3. vuur (verspreiden at random)
 4. soundqueue (slachtoffer maakt geluid om gevonden te worden)
 5. cartoony style
 
+TODO:
 6. slachtoffers (moeten gered worden(gebeurt door op te pakken en buiten te dragen)) (A)
 7. brandblusser (vuur blussen) (R)
 8. gasmasker waar barsten in verschijnen naarmate tijd vordert (T)
@@ -21,4 +23,7 @@
 18. (trainingslevel toevoegen)
 19. (pauzefunctie toevoegen)
 
+IN PROGRESS:
+
+FUTURE:
 20. (Bijl om geblokkeerde deuren te openen)
