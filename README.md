@@ -3,7 +3,7 @@
 DONE:
 1. wasd movement zonder jump
 2. smokescreen (limited visibility)
-3. vuur (verspreiden at random)
+3. vuur
 4. soundqueue (slachtoffer maakt geluid om gevonden te worden)
 5. cartoony style
 
