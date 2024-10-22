@@ -21,8 +21,9 @@ TODO:
 16. deuren openen/sluiten (N)
 17. raam is safe zone om karakters neer te zetten, soundqueue geeft aan dat verspreiding vuur versnelt (N)
 18. ramen toevoegen aan map (N)
-19. (trainingslevel toevoegen)
-20. (pauzefunctie toevoegen)
+19. rook binnen/buiten aanpassen (T)
+20. (trainingslevel toevoegen)
+21. (pauzefunctie toevoegen)
 
 IN PROGRESS:
 
