@@ -17,11 +17,12 @@ TODO:
 12. oppakken/neerleggen slachtoffer (A)
 13. schade oplopen van vuur, barsten in masker nemen toe + vurig particle effect op speler (T)
 14. vuur doven (R)
-15. deuren openen/sluiten (N)
-16. raam is safe zone om karakters neer te zetten, soundqueue geeft aan dat verspreiding vuur versnelt (N)
-17. ramen toevoegen aan map (N)
-18. (trainingslevel toevoegen)
-19. (pauzefunctie toevoegen)
+15. vuur verspreiden (R)
+16. deuren openen/sluiten (N)
+17. raam is safe zone om karakters neer te zetten, soundqueue geeft aan dat verspreiding vuur versnelt (N)
+18. ramen toevoegen aan map (N)
+19. (trainingslevel toevoegen)
+20. (pauzefunctie toevoegen)
 
 IN PROGRESS:
 
