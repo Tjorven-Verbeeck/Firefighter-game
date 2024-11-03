@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Outside_Trigger
   - Inside_Trigger
+  - CinemachineTarget
   layers:
   - Default
   - TransparentFX
@@ -14,7 +15,7 @@ TagManager:
   - Water
   - UI
   - Objects
-  - 
+  - Usable
   - 
   - 
   - 
