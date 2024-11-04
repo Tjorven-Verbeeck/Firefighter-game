@@ -6,6 +6,7 @@ public class PlayerHealth1 : MonoBehaviour
     public float currentHealth;
 
     public bool isInFire = false; // Shared flag for fire status
+    public bool isInSafeZone = false; // Shared flag for safe zone
 
     private void Start()
     {

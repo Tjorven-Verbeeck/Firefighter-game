@@ -10,7 +10,7 @@ public class PlayerPickUpDrop : MonoBehaviour
     private ObjectGrabable objectGrabable;
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.F))
         {
             if (objectGrabable == null)
             {

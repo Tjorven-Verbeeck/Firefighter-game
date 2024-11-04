@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class SmokeZone : MonoBehaviour
 {
+    
+
     public float damageRate = 5f; // Health decrease per second
     public float healRate = 5f; // Health increase per second
     private PlayerHealth1 playerHealth;
@@ -14,7 +16,7 @@ public class SmokeZone : MonoBehaviour
         {
             // Enable fog effect
             RenderSettings.fog = true;
-            GameObject.Find("Player/FPS/SmokeParticles").SetActive(true);
+            GameObject.Find("Player2/FPS/SmokeParticles").SetActive(true);
             playerHealth = other.GetComponent<PlayerHealth1>();
             isInSmoke = true;
             StartCoroutine(ManageHealth());
@@ -27,13 +29,13 @@ public class SmokeZone : MonoBehaviour
         {
             // Disable fog effect
             RenderSettings.fog = false;
-            GameObject.Find("Player/FPS/SmokeParticles").SetActive(false);
+            GameObject.Find("Player2/FPS/SmokeParticles").SetActive(false);
             isInSmoke = false;
             StopCoroutine(ManageHealth()); // Stop the coroutine when exiting smoke
         }
     }
 
-    private System.Collections.IEnumerator ManageHealth()
+    public System.Collections.IEnumerator ManageHealth()
     {
         while (true)
         {
@@ -41,7 +43,11 @@ public class SmokeZone : MonoBehaviour
             {
                 playerHealth.TakeDamage((damageRate * 2) * Time.deltaTime); // Double damage player when in fire
             }
-            else if (isInSmoke && !playerHealth.isInFire)
+            else if (isInSmoke && playerHealth.isInSafeZone)
+            {
+                playerHealth.Heal(healRate * Time.deltaTime); // heal player when in safe zone
+            }
+            else if (isInSmoke)
             {
                 playerHealth.TakeDamage(damageRate * Time.deltaTime); // Single damage player when not in fire
             }

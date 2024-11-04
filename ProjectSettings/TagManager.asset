@@ -7,6 +7,8 @@ TagManager:
   - Outside_Trigger
   - Inside_Trigger
   - CinemachineTarget
+  - Fire
+  - SafeZone
   layers:
   - Default
   - TransparentFX

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: -3475305518534859424}
   - component: {fileID: 1219774749442946633}
   - component: {fileID: 785385575816459118}
+  - component: {fileID: 2643520577485187567}
   m_Layer: 0
   m_Name: FireParticle
   m_TagString: Fire
@@ -4959,6 +4960,7 @@ MonoBehaviour:
   startVelocity: 0.1
   maxVelocity: 1
   velocityMultiplier: 1
+  isOriginal: 0
 --- !u!65 &785385575816459118
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4974,12 +4976,25 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 3, y: 3, z: 15}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2643520577485187567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2949224591099118960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab331b7b1d42d243992fde6868fba7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isInFire: 0
 --- !u!1 &5251869279718842709
 GameObject:
   m_ObjectHideFlags: 0

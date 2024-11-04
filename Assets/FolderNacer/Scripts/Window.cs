@@ -13,6 +13,8 @@ public class Window : MonoBehaviour
     private Quaternion EndRotation;
     private Coroutine AnimationCoroutine;
 
+    [SerializeField] private GameObject safeZone;
+
     private void Awake()
     {
         StartRotation = transform.rotation; // Start rotatie instellen
@@ -37,7 +39,11 @@ public class Window : MonoBehaviour
 
     public void Open()
     {
-        if (IsOpen) return;
+        safeZone.SetActive(true);
+        if (IsOpen)
+        {
+            return;
+        }
 
         if (AnimationCoroutine != null)
         {
@@ -61,6 +67,7 @@ public class Window : MonoBehaviour
 
     public void Close()
     {
+        safeZone.SetActive(false);
         if (!IsOpen) return;
 
         if (AnimationCoroutine != null)

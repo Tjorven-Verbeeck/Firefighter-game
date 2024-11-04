@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class FireZone : MonoBehaviour
 {
-    public bool isInFire = false;
-
     private PlayerHealth1 playerHealth;
     private void OnTriggerEnter(Collider other)
     {
