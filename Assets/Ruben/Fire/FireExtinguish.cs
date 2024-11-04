@@ -1,6 +1,5 @@
 using UnityEngine;
 using TMPro;
-using UnityEngine.UI;
 
 public class FireExtinguisher : MonoBehaviour
 {
@@ -10,8 +9,9 @@ public class FireExtinguisher : MonoBehaviour
     [Header("Foam Settings")]
     public float maxFoamAmount = 100f;
     private float currentFoamAmount;
-
     public float foamDepletionRate = 10f;
+
+    private AudioSource extinguisherSound; // Reference to AudioSource for sound
 
     private void Start()
     {
@@ -21,6 +21,12 @@ public class FireExtinguisher : MonoBehaviour
         if (extinguisherParticles == null)
         {
             Debug.LogWarning("No ParticleSystem found on FireExtinguisher!");
+        }
+
+        extinguisherSound = GetComponent<AudioSource>();
+        if (extinguisherSound == null)
+        {
+            Debug.LogWarning("No AudioSource found on FireExtinguisher!");
         }
 
         UpdateFoamIndicator();
@@ -33,6 +39,10 @@ public class FireExtinguisher : MonoBehaviour
             if (!extinguisherParticles.isPlaying)
             {
                 extinguisherParticles.Play();
+                if (extinguisherSound != null && !extinguisherSound.isPlaying)
+                {
+                    extinguisherSound.Play();
+                }
             }
 
             currentFoamAmount -= foamDepletionRate * Time.deltaTime;
@@ -43,6 +53,10 @@ public class FireExtinguisher : MonoBehaviour
             if (currentFoamAmount <= 0)
             {
                 extinguisherParticles.Stop();
+                if (extinguisherSound != null)
+                {
+                    extinguisherSound.Stop();
+                }
                 Debug.Log("Foam is depleted!");
             }
         }
@@ -51,6 +65,10 @@ public class FireExtinguisher : MonoBehaviour
             if (extinguisherParticles.isPlaying)
             {
                 extinguisherParticles.Stop();
+            }
+            if (extinguisherSound != null && extinguisherSound.isPlaying)
+            {
+                extinguisherSound.Stop();
             }
         }
     }
