@@ -20,11 +20,18 @@ DONE:
 17. rook binnen/buiten aanpassen
 
 TODO:
-10. ambulance en exterieur design (Soundqueus ambulance, politie) (R)
-13. vurig particle effect op speler (T)
-17. soundqueue geeft aan dat verspreiding vuur versnelt (N)
-20. (trainingslevel toevoegen)
-21. (pauzefunctie toevoegen)
+1. ambulance en exterieur design (Soundqueus ambulance, politie)
+2. vurig particle effect op speler
+3. soundqueue geeft aan dat verspreiding vuur versnelt
+4. trainingslevel toevoegen
+5. pauzefunctie toevoegen
+6. Health bar
+7. muren breder maken (alleen collider om te voorkomen dat je door muren kijkt) --> Je kan ook collider van de player vergroten van voor
+8. Trager van HP (suggestie van speler)
+9. Deuren sneller openen (suggestie van speler) + progressbar om deur te openen
+10. Gangen aankleden
+11. Explosie van de boiler en fornuis
+12. Spelinstructies maken voor in het spel
 
 IN PROGRESS:
 
