@@ -11,7 +11,8 @@ public class FireExtinguisher : MonoBehaviour
     private float currentFoamAmount;
     public float foamDepletionRate = 10f;
 
-    private AudioSource extinguisherSound; // Reference to AudioSource for sound
+    private AudioSource extinguisherSound;
+    private Collider sprayTriggerCollider;  // Reference to the collider
 
     private void Start()
     {
@@ -29,6 +30,16 @@ public class FireExtinguisher : MonoBehaviour
             Debug.LogWarning("No AudioSource found on FireExtinguisher!");
         }
 
+        sprayTriggerCollider = GetComponent<Collider>();
+        if (sprayTriggerCollider == null)
+        {
+            Debug.LogWarning("No Collider found on FireExtinguisher!");
+        }
+        else
+        {
+            sprayTriggerCollider.enabled = false;
+        }
+
         UpdateFoamIndicator();
     }
 
@@ -44,6 +55,10 @@ public class FireExtinguisher : MonoBehaviour
                     extinguisherSound.Play();
                 }
             }
+            if (sprayTriggerCollider != null)
+            {
+                sprayTriggerCollider.enabled = true;
+            }
 
             currentFoamAmount -= foamDepletionRate * Time.deltaTime;
             currentFoamAmount = Mathf.Clamp(currentFoamAmount, 0, maxFoamAmount);
@@ -57,6 +72,12 @@ public class FireExtinguisher : MonoBehaviour
                 {
                     extinguisherSound.Stop();
                 }
+
+                if (sprayTriggerCollider != null)
+                {
+                    sprayTriggerCollider.enabled = false;
+                }
+
                 Debug.Log("Foam is depleted!");
             }
         }
@@ -70,17 +91,11 @@ public class FireExtinguisher : MonoBehaviour
             {
                 extinguisherSound.Stop();
             }
-        }
-    }
 
-    private void OnParticleCollision(GameObject other)
-    {
-        if (other.CompareTag("Fire") && currentFoamAmount > 0)
-        {
-            FireSpread fire = other.GetComponent<FireSpread>();
-            if (fire != null)
+            // Disable the collider when not spraying
+            if (sprayTriggerCollider != null)
             {
-                fire.Extinguish();
+                sprayTriggerCollider.enabled = false;
             }
         }
     }

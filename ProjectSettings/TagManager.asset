@@ -9,6 +9,7 @@ TagManager:
   - CinemachineTarget
   - Fire
   - SafeZone
+  - Extinguisher
   layers:
   - Default
   - TransparentFX

@@ -131,6 +131,14 @@ public class FireSpread : MonoBehaviour
         velocity.speedModifier = maxVelocity;
     }
 
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Extinguisher") && !isExtinguished)
+        {
+            Extinguish();
+        }
+    }
+
     public void Extinguish()
     {
         if (!isExtinguished)
