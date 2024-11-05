@@ -18,22 +18,18 @@ DONE:
 15. raam is safe zone om karakters neer te zetten
 16. ramen toevoegen aan map
 17. rook binnen/buiten aanpassen
+18. vurig particle effect op speler
+19. Health bar
 
-TODO:
-1. ambulance en exterieur design (Soundqueus ambulance, politie)
-2. vurig particle effect op speler
-3. soundqueue geeft aan dat verspreiding vuur versnelt
-4. trainingslevel toevoegen
-5. pauzefunctie toevoegen
-6. Health bar
-7. muren breder maken (alleen collider om te voorkomen dat je door muren kijkt) --> Je kan ook collider van de player vergroten van voor
-8. Trager van HP (suggestie van speler)
-9. Deuren sneller openen (suggestie van speler) + progressbar om deur te openen
-10. Gangen aankleden
-11. Explosie van de boiler en fornuis
-12. Spelinstructies maken voor in het spel
-
-IN PROGRESS:
-
-FUTURE:
-20. (Bijl om geblokkeerde deuren te openen)
+TO DO:
+1. verspreiding vuur door deuren (R)
+2. canvas fixen (T)
+3. muren breder maken (alleen collider om te voorkomen dat je door muren kijkt) --> Je kan ook collider van de player vergroten van voor (N)
+4. startfunctie toevoegen (R)
+5. stopfunctie toevoegen (Game over, Success) (A)
+6. HP trager laten aflopen (suggestie van speler) (T)
+7. Deuren sneller openen (suggestie van speler) (N)
+8. Gangen aankleden (N)
+9. Explosie van de boiler en fornuis (R)
+10. Design document toevoegen (Te verdelen)
+11. Ambulance en exterieur design (Soundqueus ambulance, politie) (N)
