@@ -33,4 +33,5 @@ TO DO:
 9. Explosie van de boiler en fornuis (R)
 10. Design document toevoegen (Te verdelen)
 11. Ambulance en exterieur design (Soundqueus ambulance, politie) (N)
-12. Level 1 (huidige huis) + tutorial level aanmaken 
+12. Level 1 (huidige huis) + tutorial level aanmaken
+13. Health bar zichtbaar maken
