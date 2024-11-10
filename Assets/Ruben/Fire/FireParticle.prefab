@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 1219774749442946633}
   - component: {fileID: 785385575816459118}
   - component: {fileID: 2643520577485187567}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: FireParticle
   m_TagString: Fire
   m_Icon: {fileID: 0}
@@ -5005,7 +5005,7 @@ GameObject:
   - component: {fileID: 5984058035874569751}
   - component: {fileID: 8972227674009350212}
   - component: {fileID: 6299583140861796641}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Point Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
