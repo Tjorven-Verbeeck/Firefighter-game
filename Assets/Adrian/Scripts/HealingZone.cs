@@ -1,33 +1,65 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class HealingZone : MonoBehaviour
 {
     private PlayerHealth1 playerHealth;
 
+    // We want to access the UIManager, so we'll reference it
+    private UIManager uiManager;
+
+    private void Start()
+    {
+        // Get the reference to the UIManager (assuming it's in the scene)
+        uiManager = FindFirstObjectByType<UIManager>();
+    }
+
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player")) // Ensure the collider belongs to the player
+        // Check if the object entering the zone is the "Player" or "Victim"
+        if (other.CompareTag("Victim"))  // Ensure this tag is properly assigned to your victim objects
         {
-            playerHealth = other.GetComponent<PlayerHealth1>();
-            playerHealth.isInSafeZone = true; // Update the shared safe zone status
+            Debug.Log("Victim entered the healing zone!");
+
+            // Optionally disable any status effects, such as coughing, if needed
+            CharacterCoughing characterCoughing = other.GetComponent<CharacterCoughing>();
+            if (characterCoughing != null)
+            {
+                characterCoughing.StopCoughing();  // Stop the victim from coughing when inside the zone
+                Debug.Log("Victim stopped coughing.");
+            }
+
+            // Load the GameWonScene after the victim enters the zone
+            LoadGameWonScene();
         }
-
-        // Check if the object entering the zone has a CharacterCoughing component
-        CharacterCoughing characterCoughing = other.GetComponent<CharacterCoughing>();
-
-        if (characterCoughing != null)
+        else
         {
-            // Disable coughing when the character enters the healing zone
-            characterCoughing.StopCoughing();
+            Debug.Log("Non-victim object entered the healing zone.");
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Victim"))  // If the victim leaves the zone
         {
-            playerHealth = other.GetComponent<PlayerHealth1>();
-            playerHealth.isInSafeZone = false; // Reset the shared safe zone status
+            Debug.Log("Victim exited the healing zone.");
+            // Notify UIManager that the victim is in the healing zone
+           /* if (uiManager != null)
+            {
+                uiManager.VictimEnteredHealingZone();  // Call the method to trigger the win condition
+            }
+           */
         }
     }
+
+    // Method to load the GameWonScene
+    private void LoadGameWonScene()
+    {
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None; // Unclocks the cursor if it's locked
+        Debug.Log("Loading GameWonScene...");
+        SceneManager.LoadScene("MissionCompletedScene");  // Ensure this scene name is correct in your build settings
+
+    }
 }
+

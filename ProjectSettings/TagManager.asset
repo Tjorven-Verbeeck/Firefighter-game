@@ -10,6 +10,11 @@ TagManager:
   - Fire
   - SafeZone
   - Extinguisher
+  - GameOverScreen
+  - GameWonScreen
+  - GameWonCanvas
+  - GameOverCanvas
+  - Victim
   layers:
   - Default
   - TransparentFX
