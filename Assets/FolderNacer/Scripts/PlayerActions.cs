@@ -1,7 +1,6 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class PlayerActions : MonoBehaviour
 {
@@ -9,66 +8,36 @@ public class PlayerActions : MonoBehaviour
     [SerializeField] private Transform Camera;
     [SerializeField] private float MaxUseDistance = 5f;
     [SerializeField] private LayerMask UseLayers;
-    [SerializeField] private Slider progressBar;
-    [SerializeField] private float openDelay = 3f;
 
-    private bool isOpening = false;
+    private bool isInteracting = false;
 
     private void Start()
     {
         // Check of alle benodigde componenten zijn ingesteld
         if (UseText == null) Debug.LogError("UseText is not assigned.");
         if (Camera == null) Debug.LogError("Camera is not assigned.");
-        if (progressBar == null)
-        {
-            Debug.LogError("ProgressBar is not assigned.");
-        }
-        else
-        {
-            progressBar.gameObject.SetActive(false);
-            progressBar.value = 0;
-        }
     }
 
     private void Update()
     {
         // Controleer of de speler op de "E"-toets drukt
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.E) && !isInteracting)
         {
             if (Physics.Raycast(Camera.position, Camera.forward, out RaycastHit hit, MaxUseDistance, UseLayers))
             {
                 if (hit.collider.TryGetComponent<Door>(out Door door))
                 {
-                    if (door.IsOpen)
-                    {
-                        door.Close();
-                    }
-                    else
-                    {
-                        StartCoroutine(TryOpenDoor(door));
-                    }
+                    StartCoroutine(ToggleDoor(door));
                 }
                 else if (hit.collider.TryGetComponent<Window>(out Window window))
                 {
-                    if (window.IsOpen)
-                    {
-                        window.Close();
-                    }
-                    else
-                    {
-                        StartCoroutine(TryOpenWindow(window));
-
-                        //window.ToggleWindow(); // Roep ToggleWindow aan zonder parameters
-
-                    }
-
+                    StartCoroutine(ToggleWindow(window));
                 }
             }
         }
 
         UpdateUseText();
     }
-
 
     private void UpdateUseText()
     {
@@ -98,41 +67,43 @@ public class PlayerActions : MonoBehaviour
         UseText.transform.rotation = Quaternion.LookRotation((hit.point - Camera.position).normalized);
     }
 
-    private IEnumerator TryOpenDoor(Door door)
+    private IEnumerator ToggleDoor(Door door)
     {
-        if (isOpening || progressBar == null) yield break;
+        // Blokkeer interactie tijdens het openen/sluiten
+        isInteracting = true;
 
-        isOpening = true;
-        progressBar.gameObject.SetActive(true);
-        float elapsedTime = 0f;
-
-        while (elapsedTime < openDelay)
+        // Wissel de deurstatus
+        if (door.IsOpen)
         {
-            elapsedTime += Time.deltaTime;
-            progressBar.value = Mathf.Clamp01(elapsedTime / openDelay);
-            yield return null;
+            door.Close();
         }
-
-        if (door != null)
+        else
         {
             door.Open(transform.position);
         }
 
-        progressBar.value = 0;
-        progressBar.gameObject.SetActive(false);
-        isOpening = false;
+        // Wacht kort voordat interactie opnieuw mogelijk is
+        yield return new WaitForSeconds(0.1f); // Pas aan als je meer tijd nodig hebt
+
+        // Reset interactie flag
+        isInteracting = false;
     }
 
-    private IEnumerator TryOpenWindow(Window window)
+    private IEnumerator ToggleWindow(Window window)
     {
-        if (isOpening) yield break;
+        isInteracting = true;
 
-        isOpening = true; // Zet de opening status naar true
-        window.Open(); // Open het raam
+        if (window.IsOpen)
+        {
+            window.Close();
+        }
+        else
+        {
+            window.Open();
+        }
 
-        yield return null; // Wacht één frame
+        yield return new WaitForSeconds(0.1f);
 
-        isOpening = false; // Zet de opening status weer naar false
+        isInteracting = false;
     }
-
 }

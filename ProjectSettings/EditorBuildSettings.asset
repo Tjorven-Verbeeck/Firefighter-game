@@ -5,12 +5,18 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/Scenes/RubenScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/Main Menu.unity
+    guid: 5ce407a33be8f254ebe6186083bde139
+  - enabled: 1
+    path: Assets/Scenes/TutorialLevel.unity
+    guid: cafc30762da16d448970a5aa14b92160
   - enabled: 1
     path: Assets/Scenes/MainScene.unity
     guid: 1c6058832bd48844bac91495331b4aa5
+  - enabled: 1
+    path: Assets/Scenes/NacerScene.unity
+    guid: 12e0e15f4c96d3843b5859501f247d3a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

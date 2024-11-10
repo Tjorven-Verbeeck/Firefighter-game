@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerPickUpDrop : MonoBehaviour
+public class PlayerPickUpDropTutorial : MonoBehaviour
 {
 
     [SerializeField] private Transform playerCameraTransform;

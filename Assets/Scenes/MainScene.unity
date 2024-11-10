@@ -2517,7 +2517,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   progressBar: {fileID: 709243645}
-  openDelay: 3
+  openDelay: 0
 --- !u!4 &1279806489 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7659365001142576037, guid: 0791c4f4ba213234db62cf5810c68bc0, type: 3}
