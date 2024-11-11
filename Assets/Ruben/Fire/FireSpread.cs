@@ -131,6 +131,50 @@ public class FireSpread : MonoBehaviour
         {
             Extinguish();
         }
+        if (other.CompareTag("Boiler"))
+        {
+            BoilerExplosion boilerExplosion = other.GetComponentInParent<BoilerExplosion>();
+            if (boilerExplosion != null)
+            {
+                boilerExplosion.TriggerExplosion();
+
+                SpreadFireInRadius(transform.position, 3);
+            }
+        }
+    }
+
+    public void SpreadFireInRadius(Vector3 center, int radius)
+    {
+        Vector2Int centerGridPosition = WorldToGridPosition(center);
+        for (int x = -radius; x <= radius; x++)
+        {
+            for (int z = -radius; z <= radius; z++)
+            {
+                Vector2Int newGridPosition = centerGridPosition + new Vector2Int(x, z);
+
+                if (occupiedPositions.Contains(newGridPosition))
+                {
+                    continue;
+                }
+
+                Vector3 spawnPosition = GridToWorldPosition(newGridPosition);
+
+                Collider[] nearbyWalls = Physics.OverlapSphere(spawnPosition, cellSize / 2, obstacleLayer);
+                if (nearbyWalls.Length > 0)
+                {
+                    continue;
+                }
+
+                occupiedPositions.Add(newGridPosition);
+
+                GameObject newFire = Instantiate(firePrefab, spawnPosition, firePrefabRotation);
+                newFire.transform.localScale = firePrefabScale;
+                FireSpread newFireSpread = newFire.GetComponent<FireSpread>();
+                newFireSpread.isOriginal = false;
+
+                StartCoroutine(IncreaseFireIntensity(newFire));
+            }
+        }
     }
 
     public void Extinguish()
