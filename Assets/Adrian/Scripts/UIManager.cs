@@ -164,7 +164,7 @@ public class UIManager : MonoBehaviour
     public void Restart()
     {
         Debug.Log("Restart button clicked.");
-        SceneManager.LoadScene("MainScene"); // Load the MainScene to restart the game
+        SceneManager.LoadScene("NacerScene"); // Load the MainScene to restart the game
         if (UICanvas != null)
         {
             UICanvas.SetActive(false);
@@ -173,7 +173,7 @@ public class UIManager : MonoBehaviour
         {
             UICanvas2.SetActive(false);
         }
-        Debug.Log("doensst work");
+        Debug.Log("doesnt work");
 
     }
 }

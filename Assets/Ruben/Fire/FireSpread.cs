@@ -77,12 +77,6 @@ public class FireSpread : MonoBehaviour
 
             Vector3 spawnPosition = GridToWorldPosition(chosenPosition);
 
-            Collider[] nearbyWalls = Physics.OverlapSphere(spawnPosition, cellSize / 2, obstacleLayer);
-            if (nearbyWalls.Length > 0)
-            {
-                continue;
-            }
-
             GameObject newFire = Instantiate(firePrefab, spawnPosition, firePrefabRotation);
             newFire.transform.localScale = firePrefabScale;
             FireSpread newFireSpread = newFire.GetComponent<FireSpread>();
@@ -205,10 +199,19 @@ public class FireSpread : MonoBehaviour
             Vector3 rayDirection = newWorldPosition - transform.position;
             float rayDistance = rayDirection.magnitude;
 
-            if (!Physics.Raycast(transform.position, rayDirection, rayDistance, obstacleLayer) &&
-                !occupiedPositions.Contains(newPosition))
+            if (Physics.Raycast(transform.position, rayDirection, out RaycastHit doorHit, rayDistance, obstacleLayer))
+            {
+                Debug.Log(doorHit.collider.CompareTag("Door"));
+                if (!doorHit.collider.CompareTag("Door"))
+                {
+                    continue;
+                }
+            }
+
+            if (!occupiedPositions.Contains(newPosition))
             {
                 availablePositions.Add(newPosition);
+                Debug.Log("check");
             }
         }
 

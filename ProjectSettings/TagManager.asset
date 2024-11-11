@@ -15,6 +15,7 @@ TagManager:
   - GameWonCanvas
   - GameOverCanvas
   - Victim
+  - Door
   layers:
   - Default
   - TransparentFX

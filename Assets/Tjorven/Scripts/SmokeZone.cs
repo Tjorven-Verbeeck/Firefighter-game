@@ -9,7 +9,7 @@ public class SmokeZone : MonoBehaviour
     private PlayerHealth1 playerHealth;
     private FireZone fireZone;
     private bool isInSmoke = false;
-    private bool isCoroutineRunning = false; // To track if the coroutine is running
+    public bool isCoroutineRunning = false; // To track if the coroutine is running
 
     private void OnTriggerEnter(Collider other)
     {
@@ -51,24 +51,21 @@ public class SmokeZone : MonoBehaviour
             {
                 playerHealth.TakeDamage((damageRate * 2) * Time.deltaTime); // Double damage player when in fire
             }
+            else if (isInSmoke && playerHealth.isInSafeZone)
+            {
+                playerHealth.Heal(healRate * Time.deltaTime); // heal player when in safe zone
+            }
             else if (isInSmoke)
             {
                 playerHealth.TakeDamage(damageRate * Time.deltaTime); // Single damage player when not in fire
             }
-            Debug.Log(playerHealth.currentHealth);
+            //Debug.Log(playerHealth.currentHealth);
             yield return null; // Wait for the next frame
         }
         while (!isCoroutineRunning)
         {
-            if (isInSmoke && playerHealth.isInSafeZone)
-            {
-                playerHealth.Heal(healRate * Time.deltaTime); // heal player when in safe zone
-            }
-            else
-            {
-                playerHealth.Heal(healRate * Time.deltaTime); // Heal player
-            }
-            Debug.Log(playerHealth.currentHealth);
+            playerHealth.Heal(healRate * Time.deltaTime); // Heal player
+            //Debug.Log(playerHealth.currentHealth);
             yield return null; // Wait for the next frame
         }
     }

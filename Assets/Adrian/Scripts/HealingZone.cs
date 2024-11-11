@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 public class HealingZone : MonoBehaviour
 {
     private PlayerHealth1 playerHealth;
+    private SmokeZone smokeZone;
 
     // We want to access the UIManager, so we'll reference it
     private UIManager uiManager;
@@ -28,13 +29,11 @@ public class HealingZone : MonoBehaviour
                 characterCoughing.StopCoughing();  // Stop the victim from coughing when inside the zone
                 Debug.Log("Victim stopped coughing.");
             }
-
-            // Load the GameWonScene after the victim enters the zone
-            LoadGameWonScene();
         }
-        else
+        else if (other.CompareTag("Player")) // Ensure the collider belongs to the player
         {
-            Debug.Log("Non-victim object entered the healing zone.");
+            playerHealth = other.GetComponent<PlayerHealth1>();
+            playerHealth.isInSafeZone = true; // Update the shared safe zone status
         }
     }
 
@@ -50,16 +49,11 @@ public class HealingZone : MonoBehaviour
             }
            */
         }
-    }
-
-    // Method to load the GameWonScene
-    private void LoadGameWonScene()
-    {
-        Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.None; // Unclocks the cursor if it's locked
-        Debug.Log("Loading GameWonScene...");
-        SceneManager.LoadScene("MissionCompletedScene");  // Ensure this scene name is correct in your build settings
-
+        else if (other.CompareTag("Player"))
+        {
+            playerHealth = other.GetComponent<PlayerHealth1>();
+            playerHealth.isInSafeZone = false; // Reset the shared safe zone status
+        }
     }
 }
 
